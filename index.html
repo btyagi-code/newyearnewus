@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>New Year's Eve countdown</title>
-<meta name="claude:search" content="An elegant burgundy and white New Year's Eve website made for a TV or phone. A slim white watch face shows the time above a live countdown, beside a self-playing carousel of photos in ornate white baroque frames. In the last 30 minutes the clock takes over the screen, counts 10 to 1, then throws confetti with a thank-you message.">
+<meta name="claude:search" content="An elegant burgundy and white New Year's Eve website made for a TV or phone. A slim white watch face shows the time above a live countdown, beside a self-playing carousel of photos in clean white moulded frames. In the last 30 minutes the clock takes over the screen, counts 10 to 1, then throws confetti with a thank-you message.">
 <meta name="robots" content="noindex,nofollow,noimageindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -48,12 +48,13 @@ main{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:cla
 
 <style>
 .show{margin-right:calc(-1*var(--pad))}
-.rail{display:flex;align-items:center;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-right:var(--pad)}
+.rail{padding-block:10px 46px;margin-block:-10px -34px;display:flex;align-items:center;gap:clamp(20px,2.4vw,46px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-right:var(--pad)}
 .rail::-webkit-scrollbar{display:none}
 .rail figure{flex:0 0 min(94%,var(--w));margin:0;scroll-snap-align:start}
-.frame{position:relative}
-.frame>:first-child{position:absolute;object-fit:cover;display:block}
-.frame .gilt{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.frame{position:relative;container-type:inline-size;box-shadow:0 2px 4px #1c020a80,10px 14px 30px #1c020a99}
+.frame img{position:absolute;inset:4.9vh;inset:calc(var(--b)*.97cqw);width:auto;height:auto;width:calc(100% - var(--b)*1.94cqw);height:calc(100% - var(--b)*1.94cqw);object-fit:cover;display:block}
+.gilt{position:absolute;inset:0;border:5.4vh solid;border-width:calc(var(--b)*1cqw);border-image:url(moulding.webp) 240 stretch;pointer-events:none}
+.gilt::after{content:"";position:absolute;inset:0;box-shadow:inset 5px 7px 14px #0006}
 figcaption{font-size:clamp(20px,1.7vw,34px);margin-top:4px;text-align:center}
 .ctl{display:flex;align-items:center;gap:0 24px;flex-wrap:wrap;padding-right:var(--pad)}
 .ctl,#full{transition:opacity .5s}
@@ -67,7 +68,7 @@ figcaption{font-size:clamp(20px,1.7vw,34px);margin-top:4px;text-align:center}
 
 @media(max-width:760px){
 main{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px}#full{display:none}
-#clock{width:min(66vw,34vh)}.show{margin-left:0}.rail figure{flex-basis:min(88%,var(--w))}}}
+#clock{width:min(66vw,34vh)}.show{margin-left:0}.rail figure{flex-basis:min(78%,var(--w))}}}
 </style>
 <section class="show" id="show" aria-label="Photo carousel">
 <div class="rail" id="rail" tabindex="0" role="group" aria-label="Photos"></div>
@@ -90,59 +91,59 @@ main{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px}#full{disp
 // Midnight on each guest's own device.
 const MIDNIGHT=new Date(2027,0,1).getTime();
 const CLOCK_ONLY=30*60; // seconds before midnight when the clock takes over
-// Add a photo by adding a line: src is the file, alt describes it, cap is an optional caption; wide photos have their own frame file and its size
+// Add a photo by adding a line: src is the file, size its width and height, alt describes it, cap is an optional caption
 const PHOTOS=[
-{src:'photos/1.jpg',alt:'Three friends laughing at a New Year party'},
-{src:'photos/10.jpg',alt:'A family of five standing together at home',frame:'frame-10.webp',size:[1960,1358]},
-{src:'photos/11.jpg',alt:'Two friends holding lit diyas'},
-{src:'photos/14.jpg',alt:'Four people at a restaurant table',frame:'frame-a.webp',size:[1980,1332]},
-{src:'photos/5.jpg',alt:'A smiling couple under a tree'},
-{src:'photos/8.jpg',alt:'A family celebrating an 18th birthday with balloons',frame:'frame-8.webp',size:[2000,1278]},
-{src:'photos/3.jpg',alt:'Three people in black outside a pink palace'},
-{src:'photos/12.jpg',alt:'Friends in leis toasting at a birthday party',frame:'frame-a.webp',size:[1980,1332]},
-{src:'photos/20.jpg',alt:'A smiling couple in a garden'},
-{src:'photos/9.jpg',alt:'A family sitting on marble temple steps',frame:'frame-9.webp',size:[1750,1432]},
-{src:'photos/16.jpg',alt:'A big family in matching plaid pajamas with their dog',frame:'frame-c.webp',size:[1398,1480]},
-{src:'photos/13.jpg',alt:'A family hugging with their dog and red roses',frame:'frame-b.webp',size:[1780,1420]},
-{src:'photos/2.jpg',alt:'Family of four in festive clothes by a lit curtain'},
-{src:'photos/18.jpg',alt:'A family of four behind two celebration cakes',frame:'frame-10.webp',size:[1960,1358]},
-{src:'photos/22.jpg',alt:'Two people outside a concert truck'},
-{src:'photos/4.jpg',alt:'Three people in a palace courtyard'},
-{src:'photos/19.jpg',alt:'A couple holding a tray of lights',frame:'frame-b.webp',size:[1780,1420]},
-{src:'photos/6.jpg',alt:'A couple on a white sofa'},
-{src:'photos/15.jpg',alt:'A family by the beach under palm trees',frame:'frame-b.webp',size:[1780,1420]},
-{src:'photos/17.jpg',alt:'A couple dressed up for an evening out'},
-{src:'photos/23.jpg',alt:'A couple under paper lanterns',pos:'50% 100%'},
-{src:'photos/7.jpg',alt:'A family of three outdoors'},
-{src:'photos/21.jpg',alt:'Two people at a stadium concert'},
-{src:'photos/24.jpg',alt:'Two friends in yellow and orange outfits',frame:'frame-9.webp',size:[1750,1432]},
-{src:'photos/25.jpg',alt:'A family of five in yellow festive clothes'},
-{src:'photos/26.jpg',alt:'Three friends sitting in autumn leaves',frame:'frame-c.webp',size:[1398,1480]},
-{src:'photos/27.jpg',alt:'Three friends in front of red drapes and chandeliers'},
-{src:'photos/28.jpg',alt:'Two friends in blue leis'},
-{src:'photos/29.jpg',alt:'Two friends in novelty 45th birthday glasses'},
-{src:'photos/30.jpg',alt:'Four friends in front of a purple crystal curtain'},
-{src:'photos/31.jpg',alt:'A group in front of the Taj Mahal'},
-{src:'photos/32.jpg',alt:'Six friends taking a selfie in a kitchen'},
-{src:'photos/33.jpg',alt:'Three women dressed up at a party'},
-{src:'photos/34.jpg',alt:'Three friends singing karaoke together',pos:'50% 100%'},
-{src:'photos/35.jpg',alt:'Two friends sitting under a 25th anniversary banner'},
-{src:'photos/36.jpg',alt:'Three friends posing in Times Square',pos:'50% 100%'},
-{src:'photos/37.jpg',alt:'Two friends in saris clinking mugs'},
-{src:'photos/38.jpg',alt:'Three friends dressed up at a 25th anniversary party'},
-{src:'photos/39.jpg',alt:'A friend feeding another a bite of food'},
-{src:'photos/40.jpg',alt:'Four friends standing together in a restaurant'},
-{src:'photos/41.jpg',alt:'A couple making finger hearts at a party'},
-{src:'photos/42.jpg',alt:'A couple in festive clothes holding a puja thali'},
-{src:'photos/44.jpg',alt:'A family of four in festive clothes by the stairs',frame:'frame-d.webp',size:[1058,1480]},
-{src:'photos/45.jpg',alt:'A couple holding a vegetable platter in a backyard'},
-{src:'photos/46.jpg',alt:'A family selfie on a tree-lined garden path',frame:'frame-e.webp',size:[1560,1424]},
-{src:'photos/47.jpg',alt:'Seven friends at a 45th birthday party'},
-{src:'photos/48.jpg',alt:'Two people hugging under a tree',pos:'50% 100%'},
-{src:'photos/49.jpg',alt:'Two people looking at a phone by a fireplace'},
-{src:'photos/50.jpg',alt:'Seven friends taking a selfie at a restaurant'},
-{src:'photos/51.jpg',alt:'Three people standing together in a restaurant',pos:'50% 100%',frame:'frame-d.webp',size:[1058,1480]},
-{src:'photos/52.jpg',alt:'Two friends taking a close selfie'}
+{src:'photos/1.jpg',alt:'Three friends laughing at a New Year party',size:[1064,1390]},
+{src:'photos/10.jpg',alt:'A family of five standing together at home',size:[1700,1018]},
+{src:'photos/11.jpg',alt:'Two friends holding lit diyas',size:[1040,1344]},
+{src:'photos/14.jpg',alt:'Four people at a restaurant table',size:[1700,965]},
+{src:'photos/5.jpg',alt:'A smiling couple under a tree',size:[1080,1474]},
+{src:'photos/8.jpg',alt:'A family celebrating an 18th birthday with balloons',size:[1700,904]},
+{src:'photos/3.jpg',alt:'Three people in black outside a pink palace',size:[1080,1418]},
+{src:'photos/12.jpg',alt:'Friends in leis toasting at a birthday party',size:[1294,748]},
+{src:'photos/20.jpg',alt:'A smiling couple in a garden',size:[1102,1416]},
+{src:'photos/9.jpg',alt:'A family sitting on marble temple steps',size:[1700,1282]},
+{src:'photos/16.jpg',alt:'A big family in matching plaid pajamas with their dog',size:[1110,1208]},
+{src:'photos/13.jpg',alt:'A family hugging with their dog and red roses',size:[1700,1246]},
+{src:'photos/2.jpg',alt:'Family of four in festive clothes by a lit curtain',size:[836,986]},
+{src:'photos/18.jpg',alt:'A family of four behind two celebration cakes',size:[1482,898]},
+{src:'photos/22.jpg',alt:'Two people outside a concert truck',size:[1022,1318]},
+{src:'photos/4.jpg',alt:'Three people in a palace courtyard',size:[1084,1376]},
+{src:'photos/19.jpg',alt:'A couple holding a tray of lights',size:[1700,1235]},
+{src:'photos/6.jpg',alt:'A couple on a white sofa',size:[1066,1314]},
+{src:'photos/15.jpg',alt:'A family by the beach under palm trees',size:[1700,1198]},
+{src:'photos/17.jpg',alt:'A couple dressed up for an evening out',size:[1072,1404]},
+{src:'photos/23.jpg',alt:'A couple under paper lanterns',pos:'50% 100%',size:[974,1324]},
+{src:'photos/7.jpg',alt:'A family of three outdoors',size:[1112,1426]},
+{src:'photos/21.jpg',alt:'Two people at a stadium concert',size:[1038,1420]},
+{src:'photos/24.jpg',alt:'Two friends in yellow and orange outfits',size:[1700,1275]},
+{src:'photos/25.jpg',alt:'A family of five in yellow festive clothes',size:[1272,1500]},
+{src:'photos/26.jpg',alt:'Three friends sitting in autumn leaves',size:[1179,1186]},
+{src:'photos/27.jpg',alt:'Three friends in front of red drapes and chandeliers',size:[1125,1500]},
+{src:'photos/28.jpg',alt:'Two friends in blue leis',size:[1125,1500]},
+{src:'photos/29.jpg',alt:'Two friends in novelty 45th birthday glasses',size:[1125,1500]},
+{src:'photos/30.jpg',alt:'Four friends in front of a purple crystal curtain',size:[1172,1500]},
+{src:'photos/31.jpg',alt:'A group in front of the Taj Mahal',size:[960,1280]},
+{src:'photos/32.jpg',alt:'Six friends taking a selfie in a kitchen',size:[1125,1500]},
+{src:'photos/33.jpg',alt:'Three women dressed up at a party',size:[1125,1500]},
+{src:'photos/34.jpg',alt:'Three friends singing karaoke together',pos:'50% 100%',size:[1125,1500]},
+{src:'photos/35.jpg',alt:'Two friends sitting under a 25th anniversary banner',size:[1125,1500]},
+{src:'photos/36.jpg',alt:'Three friends posing in Times Square',pos:'50% 100%',size:[1140,1878]},
+{src:'photos/37.jpg',alt:'Two friends in saris clinking mugs',size:[1125,1500]},
+{src:'photos/38.jpg',alt:'Three friends dressed up at a 25th anniversary party',size:[585,735]},
+{src:'photos/39.jpg',alt:'A friend feeding another a bite of food',size:[1125,1500]},
+{src:'photos/40.jpg',alt:'Four friends standing together in a restaurant',size:[1125,1500]},
+{src:'photos/41.jpg',alt:'A couple making finger hearts at a party',size:[1125,1500]},
+{src:'photos/42.jpg',alt:'A couple in festive clothes holding a puja thali',size:[1114,1294]},
+{src:'photos/44.jpg',alt:'A family of four in festive clothes by the stairs',size:[818,1394]},
+{src:'photos/45.jpg',alt:'A couple holding a vegetable platter in a backyard',size:[1080,1326]},
+{src:'photos/46.jpg',alt:'A family selfie on a tree-lined garden path',size:[1480,1296]},
+{src:'photos/47.jpg',alt:'Seven friends at a 45th birthday party',size:[1125,1500]},
+{src:'photos/48.jpg',alt:'Two people hugging under a tree',pos:'50% 100%',size:[1125,1500]},
+{src:'photos/49.jpg',alt:'Two people looking at a phone by a fireplace',size:[1125,1500]},
+{src:'photos/50.jpg',alt:'Seven friends taking a selfie at a restaurant',size:[1126,1500]},
+{src:'photos/51.jpg',alt:'Three people standing together in a restaurant',pos:'50% 100%',size:[897,1900]},
+{src:'photos/52.jpg',alt:'Two friends taking a close selfie',size:[1121,1500]}
 ];
 // Real time: read the web server's clock twice and trust it only if both readings agree.
 // If that isn't available, the page keeps using the guest's own clock.
@@ -159,7 +160,10 @@ $('marks').innerHTML=Array.from({length:60},(_,i)=>i%5?`<path d="M199.600 20h.8v
 const rail=$('rail');let at=0,held=calm,touched=0;
 // Random order, reshuffled after every full round
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const make=(p,extra)=>{const f=document.createElement('figure'),d=document.createElement('div'),i=new Image,fr=new Image;d.className='frame';i.src=p.src;i.alt=p.alt||p.cap||'Party photo';fr.src=p.frame||'frame.webp';const[w,h]=p.size||[1260,1480];f.style.setProperty('--w',w*.0468+'vh');d.style.aspectRatio=w+'/'+h;i.style.cssText=`left:${22400/w}%;top:${22400/h}%;width:${100-44800/w}%;height:${100-44800/h}%`;if(p.pos)i.style.objectPosition=p.pos;fr.alt='';fr.className='gilt';d.append(i,fr);f.append(d);
+const make=(p,extra)=>{const f=document.createElement('figure'),d=document.createElement('div'),i=new Image,fr=document.createElement('span');d.className='frame';i.src=p.src;i.alt=p.alt||p.cap||'Party photo';fr.className='gilt';
+// The frame takes the photo's own shape: at most 68vh tall and 94vh wide, with a 5.4vh border
+const[w,h]=p.size||[3,4],r=Math.max(.6,w/h),b=5.4,ph=Math.min(68-2*b,(94-2*b)/r),W=ph*r+2*b,H=ph+2*b;f.style.setProperty('--w',W+'vh');d.style.aspectRatio=W+'/'+H;d.style.setProperty('--b',b/W*100);
+if(p.pos)i.style.objectPosition=p.pos;d.append(i,fr);f.append(d);
 if(p.cap){const c=document.createElement('figcaption');c.textContent=p.cap;f.append(c)}f.photo=p;if(extra)f.setAttribute('aria-hidden','true');return f};
 // Photos that belong together (same event, same outfits, or sent one after another).
 // Move a number to change what is kept apart; the number is the photo's file name.

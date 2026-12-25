@@ -26,7 +26,7 @@ Everything is in `index.html`.
 - **Photos:** put the file in `photos/` with a number as its name, then add a line to `PHOTOS`.
 - **Photos kept apart:** edit the number groups in `TOGETHER`.
 - **Countdown date:** change `MIDNIGHT`. It uses each viewer's own time zone.
-- **A new frame shape:** `python3 tools/frame.py WIDTH HEIGHT frame-x.webp` (even numbers; needs `numpy` and `opencv-python-headless`), then set `frame` and `size` on the photo. The border is 230 px on each side.
+- **Frames:** one image, `moulding.webp`, stretches to fit every photo. `size` on each photo is its width and height, which sets the frame's shape. `python3 tools/moulding.py` redraws it (needs `numpy` and `opencv-python-headless`).
 
 ## GitHub Pages
 
