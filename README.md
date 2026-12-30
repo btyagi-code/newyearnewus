@@ -25,12 +25,16 @@ Everything is in `index.html`.
 
 - **Photos:** put the file in `photos/` with a number as its name, then add a line to `PHOTOS`.
 - **Photos kept apart:** edit the number groups in `TOGETHER`.
-- **Countdown date:** change `MIDNIGHT`. It uses each viewer's own time zone.
+- **Countdown date:** change `MIDNIGHT`. It is midnight US Eastern on every device; `ZONE` sets that.
 - **Frames:** one image, `moulding.webp`, stretches to fit every photo. `size` on each photo is its width and height, which sets the frame's shape. `python3 tools/moulding.py` redraws it (needs `numpy` and `opencv-python-headless`).
 
 ## GitHub Pages
 
 The site works as is from the `main` branch, root folder: **Settings > Pages > Deploy from a branch > main > / (root)**. Every path is relative, and `.nojekyll` makes GitHub serve the files unchanged.
+
+## Smart TVs
+
+TV browsers are often years old. Keep `index.html` to old CSS and old JavaScript (`var`, `function`, no arrow functions), because one unsupported line stops the photos from loading. Tested on Chromium 64, 72, 83, 90 and 92.
 
 ## Privacy
 
