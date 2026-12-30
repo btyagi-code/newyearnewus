@@ -19,6 +19,8 @@ Open http://localhost:8000. There is nothing to build or install.
 | M | Preview midnight |
 | Esc | Leave the preview |
 
+There is also a hidden Preview midnight button just right of Pause, in the same color as the background. A preview returns to the real time by itself after 30 seconds.
+
 ## Change it
 
 Everything is in `index.html`.
